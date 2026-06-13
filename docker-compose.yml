@@ -1,0 +1,26 @@
+services:
+  server:
+    build:
+      context: ./job-tracker
+    container_name: server
+    environment:
+      DB_HOST: host.docker.internal
+      DB_PORT: 3306
+      DB_NAME: job_tracker
+      DB_USERNAME: root
+      DB_PASSWORD: 4040
+      APP_BASE_URL: http://localhost:3000
+    ports:
+      - "8080:8080"
+
+  client:
+    build:
+      context: ./job-tracker-ui
+    container_name: job-tracker-client
+    depends_on:
+      - server
+    environment:
+      API_HOST: server
+      API_PORT: 8080
+    ports:
+      - "3000:80"
